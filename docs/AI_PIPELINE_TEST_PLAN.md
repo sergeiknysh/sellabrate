@@ -125,26 +125,39 @@
 
 ### Test Photos (по каждому типу)
 
+**Фокус: B2B продукты без людей в кадре**
+
 **Категории тестовых фотографий:**
 
-1. **Portrait** (Портрет человека)
-   - Solo portrait (1 person)
-   - Group portrait (2-4 people)
-   - Family portrait (mixed ages)
+1. **Food Products** (Продукты питания)
+   - Рыба (целая, филе, на блюде)
+   - Икра (в банке, на блюде, на бутерброде)
+   - Морепродукты (креветки, мидии)
+   - Готовые блюда
 
-2. **Product** (Продукт/товар)
-   - Single product on white background
-   - Product in environment
-   - Food/beverage
+2. **Furniture & Interior** (Мебель и интерьер)
+   - Кухонная мебель (шкафы, столешницы, острова)
+   - Обеденные столы и стулья
+   - Кухонные аксессуары
+   - Интерьерные сцены (кухня в сборе)
 
-3. **Landscape** (Пейзаж)
-   - Urban scene
-   - Nature scene
-   - Interior
+3. **Beverages** (Напитки)
+   - Вино, пиво (бутылки и бокалы)
+   - Соки, напитки
+   - Кофе, чай
+   - Праздничные напитки (глёг, пунш)
 
-4. **Pet** (Домашние животные)
-   - Dog portrait
-   - Cat portrait
+4. **Packaged Goods** (Упакованные товары)
+   - Продукты в упаковке (рыба в вакууме)
+   - Подарочные наборы
+   - Праздничные корзины
+   - Товары в брендированной упаковке
+
+**B2B Use Cases:**
+- 🐟 **Рыбная фабрика**: Рыба + икра для рождественского стола (jul)
+- 🪑 **Производитель мебели**: Кухонная мебель в праздничном интерьере
+- 🍺 **Пивоварня**: Пиво для Midsommar celebration
+- 🎁 **Ритейлер**: Подарочные наборы для разных праздников
 
 **Итого**: 4 категории × 3 праздника = **12 базовых тестовых кейсов**
 
@@ -187,97 +200,121 @@ evaluation_criteria:
 
 ### Detailed Test Cases
 
-#### TC-001: Portrait + Jul + Elements Mode
+#### TC-001: Fish Product + Jul + Elements Mode
 
-**Input Photo**: Solo portrait, neutral background
+**Input Photo**: Fresh salmon fillet on white plate
 **Holiday**: Jul (Swedish Christmas)
 **Mode**: Elements (add festive elements)
+**B2B Client**: Рыбная фабрика
 
 **Expected Elements**:
-- Lucia crown with candles
-- Swedish Christmas decorations (tomte, julbock)
-- Snow/winter atmosphere
-- Red and white color scheme
-- Warm lighting
+- Swedish Christmas table setting (red tablecloth, candles)
+- Traditional garnishes (dill, lemon, cranberries)
+- Lucia candles in background
+- Snow/winter atmosphere outside window
+- Warm, cozy lighting
+- Festive decorations (tomte, julbock)
 
 **Pipeline Test**:
 ```
 Stage 1 (Vision): Gemini Pro Vision
-→ Output: "Young woman, 30s, smiling, brown hair, white sweater,
-          neutral gray background, natural lighting, centered composition"
+→ Output: "Fresh salmon fillet, pink-orange color, placed on white ceramic plate,
+          minimal garnish, neutral white background, professional food photography,
+          soft overhead lighting, centered composition"
 
 Stage 3 (Idea): Gemini 1.5 Flash
 → Input: Description + "Swedish Christmas (Jul)"
-→ Output Idea: "Add traditional Swedish Christmas elements around the portrait:
-               - Lucia crown with lit candles on her head
-               - Tomte (Swedish gnome) peeking from shoulder
-               - Snow falling in background
-               - Red and white Christmas decorations
-               - Warm candlelight glow"
-→ Output Prompt: "portrait of woman in white sweater, wearing traditional
-                 Swedish Lucia crown with glowing candles, tomte gnome
-                 beside her, gentle snowfall, red and white Christmas
-                 decorations, warm candlelight, cozy Swedish Christmas
-                 atmosphere, photorealistic, high quality"
+→ Output Idea: "Transform into Swedish Christmas feast presentation:
+               - Place on traditional red Christmas tablecloth
+               - Add Swedish Christmas garnishes (dill, lingonberries)
+               - Add lit candles around the plate
+               - Include Swedish Christmas decorations (tomte figure, spruce branches)
+               - Create warm, festive evening lighting
+               - Add snowy window view in background"
+→ Output Prompt: "professional food photography of fresh salmon fillet on white plate,
+                 traditional Swedish Christmas table setting, red tablecloth,
+                 lingonberries and dill garnish, lit candles, tomte decoration,
+                 spruce branches, warm golden lighting, snowy window in background,
+                 cozy Swedish jul atmosphere, high quality, appetizing"
 
 Stage 5 (Generation): Gemini Imagen 3
-→ Result: Christmas portrait with Swedish elements
+→ Result: Christmas-themed salmon presentation for marketing
 ```
 
 **Evaluation**:
-- Face preservation: ___ / 5
-- Cultural authenticity: ___ / 5
-- Visual quality: ___ / 5
+- Product preservation: ___ / 5 (salmon recognizable and appetizing)
+- Cultural authenticity: ___ / 5 (Swedish jul elements accurate)
+- Visual quality: ___ / 5 (food photography quality)
+- Brand suitability: ___ / 5 (usable for marketing)
 - Processing time: ___ seconds
 - Total cost: $___
 
-#### TC-002: Portrait + Påsk + Style Transfer Mode
+#### TC-002: Caviar + Påsk + Elements Mode
 
-**Input Photo**: Group portrait (family)
+**Input Photo**: Red caviar in glass jar
 **Holiday**: Påsk (Easter)
-**Mode**: Style Transfer (transform entire image style)
+**Mode**: Elements
+**B2B Client**: Рыбная фабрика
 
-**Expected Style**:
-- Spring pastel colors
-- Easter eggs and bunnies
-- Bright, cheerful atmosphere
-- Swedish Easter traditions (påskkärringar - Easter witches)
+**Expected Elements**:
+- Easter table setting with pastel colors
+- Spring flowers (daffodils, tulips)
+- Easter eggs with Swedish patterns
+- Bright, spring atmosphere
+- Traditional påsk decorations
 
 **Pipeline Test**:
 ```
 Stage 1 (Vision): Gemini Flash Vision
-→ Output: [family description]
+→ Output: [caviar jar description]
 
-Stage 3 (Idea): Gemini 1.5 Pro
-→ Creative transformation idea + prompt
+Stage 3 (Idea): Gemini 1.5 Flash
+→ Easter table setting idea + prompt
 
-Stage 5 (Generation): SDXL
-→ Transformed Easter-themed family portrait
+Stage 5 (Generation): Gemini 2.5 Flash
+→ Easter-themed caviar presentation
 ```
 
-#### TC-003: Product + Midsommar + Elements Mode
+#### TC-003: Kitchen Furniture + Midsommar + Style Transfer
 
-**Input Photo**: Coffee cup on table
+**Input Photo**: Modern white kitchen cabinets
 **Holiday**: Midsommar
-**Mode**: Elements
-
-**Expected Elements**:
-- Midsummer flowers (daisies, wildflowers)
-- Swedish flag colors (blue and yellow)
-- Maypole in background
-- Summer greenery
-
-#### TC-004: Landscape + Jul + Style Transfer
-
-**Input Photo**: City street
-**Holiday**: Jul
 **Mode**: Style Transfer
+**B2B Client**: Производитель кухонной мебели
 
 **Expected Transformation**:
-- Snow-covered street
-- Christmas lights
-- Swedish Christmas decorations
-- Cozy winter evening atmosphere
+- Bright summer daylight through windows
+- Midsummer flowers everywhere (daisies, wildflowers)
+- Swedish flag colors accents (blue and yellow)
+- Maypole visible through window
+- Fresh, cheerful summer atmosphere
+- Green nature visible outside
+
+**Pipeline Test**:
+```
+Stage 1 (Vision): Gemini Pro Vision
+→ Output: [modern kitchen description]
+
+Stage 3 (Idea): Gemini 1.5 Pro
+→ Midsummer kitchen transformation idea
+
+Stage 5 (Generation): Gemini Imagen 3
+→ Summer-transformed kitchen for catalog
+```
+
+#### TC-004: Dining Table + Jul + Elements Mode
+
+**Input Photo**: Wooden dining table with chairs
+**Holiday**: Jul
+**Mode**: Elements
+**B2B Client**: Производитель мебели
+
+**Expected Elements**:
+- Swedish Christmas table setting (red runner, candles)
+- Traditional jul decorations on table
+- Warm candlelight
+- Snowy evening view through windows
+- Cozy, festive atmosphere
 
 ---
 
@@ -323,31 +360,41 @@ Test different model combinations for optimal balance of quality/speed/cost:
 
 ### Qualitative Metrics (1-5 scale)
 
-1. **Face Preservation** (for portraits)
-   - Facial features intact: ___/5
-   - Expression preserved: ___/5
-   - Identity recognizable: ___/5
+1. **Product Preservation** (for B2B products)
+   - Product recognizable: ___/5
+   - Product appeal maintained: ___/5
+   - Product details intact: ___/5
+   - Brand compatibility: ___/5
 
 2. **Cultural Authenticity**
    - Swedish holiday traditions accurate: ___/5
    - Visual elements appropriate: ___/5
    - Cultural sensitivity: ___/5
+   - Authenticity vs stereotypes: ___/5
 
 3. **Visual Quality**
    - Resolution: ___/5
    - Color accuracy: ___/5
    - Lighting: ___/5
    - Composition: ___/5
+   - Professional photography look: ___/5
    - Artifacts/glitches: ___/5 (reverse)
 
-4. **Prompt Relevance**
+4. **Marketing Suitability** (B2B focus)
+   - Usable for advertising: ___/5
+   - Conveys festive mood: ___/5
+   - Product presentation quality: ___/5
+   - Brand alignment: ___/5
+
+5. **Prompt Relevance**
    - Generated idea creativity: ___/5
    - Prompt clarity: ___/5
    - Result matches prompt: ___/5
 
-5. **User Satisfaction** (subjective)
-   - Would use this result: Yes/No
-   - Meets expectations: ___/5
+6. **B2B Client Satisfaction** (subjective)
+   - Would use for marketing: Yes/No
+   - Meets professional standards: ___/5
+   - Worth the cost: ___/5
 
 ---
 
@@ -458,21 +505,30 @@ Test different model combinations for optimal balance of quality/speed/cost:
 
 ## Success Criteria
 
-**Minimum Acceptable Performance (MVP)**:
+**Minimum Acceptable Performance (MVP - Free Tier with Watermark)**:
 - ✅ Processing time < 15 seconds
 - ✅ Cost per image < $0.05
-- ✅ Face preservation ≥ 3/5
+- ✅ Product preservation ≥ 3/5
 - ✅ Cultural authenticity ≥ 4/5
 - ✅ Visual quality ≥ 3/5
+- ✅ Marketing suitability ≥ 3/5
 - ✅ API success rate ≥ 95%
 
-**Premium Target Performance**:
+**Premium Target Performance (Paid B2B Tier)**:
 - ✅ Processing time < 10 seconds
 - ✅ Cost per image < $0.10
-- ✅ Face preservation ≥ 4/5
+- ✅ Product preservation ≥ 4/5
 - ✅ Cultural authenticity ≥ 4.5/5
 - ✅ Visual quality ≥ 4/5
+- ✅ Marketing suitability ≥ 4.5/5
+- ✅ Professional photography quality ≥ 4/5
 - ✅ API success rate ≥ 98%
+
+**B2B Client Expectations**:
+- ✅ Result usable in marketing materials without editing
+- ✅ Product clearly recognizable and appealing
+- ✅ Swedish cultural elements authentic (не стереотипы)
+- ✅ High enough quality for social media, websites, print catalogs
 
 ---
 
@@ -484,16 +540,32 @@ Test different model combinations for optimal balance of quality/speed/cost:
    - Solution: Implement queuing system, fallback models
 
 2. **Cost Overruns**
-   - Solution: Set per-user daily limits, optimize prompts
+   - Solution: Set per-user daily limits, optimize prompts, monitor spending
 
-3. **Poor Face Preservation**
-   - Solution: Use face detection + inpainting, ControlNet
+3. **Poor Product Preservation**
+   - Solution: Enhance prompts to emphasize product preservation
+   - Use ControlNet for product layout preservation
+   - Adjust generation parameters (guidance scale)
 
 4. **Cultural Inaccuracy**
    - Solution: Pre-validated prompt templates, manual review
+   - Consult with Swedish cultural experts
+   - Avoid stereotypes, focus on authentic traditions
 
 5. **Slow Processing**
    - Solution: Parallel processing where possible, caching
+   - Use faster models (Gemini 2.5 Flash) for free tier
+   - Premium tier gets slower but higher quality models
+
+6. **Product Looks Unappetizing** (for food)
+   - Solution: Food photography-specific prompts
+   - Reference professional food styling
+   - Lighting and composition optimization
+
+7. **Brand Incompatibility**
+   - Solution: Allow brand color customization
+   - Option to upload brand guidelines
+   - Manual approval workflow for B2B clients
 
 ---
 
@@ -565,5 +637,155 @@ Then create a detailed image generation prompt for an AI image model.
 
 ---
 
+## B2B Product Examples & Prompts
+
+### Fish Products (Рыбная фабрика)
+
+**Product Type**: Fresh salmon, caviar, smoked fish, seafood
+
+**Jul (Christmas) Prompt Strategy**:
+```
+Product: [salmon/caviar/etc]
+Context: Swedish Christmas table
+Elements:
+- Traditional red tablecloth
+- Candles (advent or lucia)
+- Lingonberries, dill garnish
+- Tomte decorations nearby
+- Warm evening lighting
+- Snowy window view
+- Christmas spruce branches
+
+Photography style: Professional food photography, appetizing, high-end restaurant quality
+```
+
+**Midsommar Prompt Strategy**:
+```
+Product: [salmon/caviar/etc]
+Context: Swedish Midsummer outdoor feast
+Elements:
+- Bright summer daylight
+- Wildflowers (daisies, buttercups)
+- Swedish flag colors (blue/yellow accents)
+- Outdoor table setting
+- Fresh herbs
+- Green nature background
+
+Photography style: Fresh, bright, summery, outdoor dining
+```
+
+### Kitchen Furniture (Производитель мебели)
+
+**Product Type**: Kitchen cabinets, dining tables, chairs, islands
+
+**Jul (Christmas) Prompt Strategy**:
+```
+Product: [kitchen/table/etc]
+Context: Swedish Christmas home
+Elements:
+- Warm candlelight
+- Christmas decorations on surfaces
+- Red textile accents (runner, napkins)
+- Snowy evening through windows
+- Cozy, lived-in feel
+- Traditional jul details
+
+Photography style: Interior design magazine, cozy, aspirational, Scandinavian design
+```
+
+**Midsommar Prompt Strategy**:
+```
+Product: [kitchen/table/etc]
+Context: Swedish Midsummer celebration
+Elements:
+- Bright summer daylight flooding in
+- Flower arrangements (midsummer bouquets)
+- Blue and yellow accents
+- Fresh, airy atmosphere
+- Nature visible through windows
+- Light, cheerful mood
+
+Photography style: Bright Scandinavian interior, summery, fresh, inviting
+```
+
+### Beverages (Brewery, Winery)
+
+**Product Type**: Beer, wine, aquavit, spirits
+
+**Midsommar Example**:
+```
+Product: Beer bottles/cans
+Context: Swedish Midsummer outdoor celebration
+Elements:
+- Outdoor table setting
+- Maypole visible in background
+- Midsummer flowers
+- Blue/yellow Swedish flag
+- Summer meadow setting
+- People celebrating (blurred background)
+
+Photography style: Lifestyle product photography, festive, social, summery
+```
+
+---
+
+## Target B2B Clients
+
+### Primary Targets
+
+1. **Food & Beverage Industry**
+   - Fish processing companies
+   - Breweries and wineries
+   - Food retailers
+   - Restaurants and catering
+   - Specialty food producers
+
+2. **Home & Furniture**
+   - Kitchen furniture manufacturers
+   - Home decor brands
+   - Interior design companies
+   - Scandinavian design brands
+
+3. **Retail & E-commerce**
+   - Holiday gift retailers
+   - Specialty food stores
+   - Online marketplaces
+   - Subscription box companies
+
+4. **Marketing Agencies**
+   - Agencies serving Swedish brands
+   - Seasonal campaign specialists
+   - Social media management
+   - Content creation services
+
+### Use Case Scenarios
+
+**Scenario 1: Seasonal Product Launch**
+- Fish company launching Christmas caviar collection
+- Need 10 product images for website and social media
+- Budget: $5-10 per image (with watermark removal)
+- Timeline: 1 week before campaign launch
+
+**Scenario 2: Social Media Content**
+- Brewery creating Midsommar campaign
+- Need 20+ images for Instagram/Facebook
+- Budget: Free tier with watermark OK for testing
+- Timeline: Ongoing content creation
+
+**Scenario 3: E-commerce Catalog**
+- Furniture company updating seasonal catalog
+- Need 50+ images across different holidays
+- Budget: $500-1000 for high-quality, no watermark
+- Timeline: 2-3 weeks
+
+**Scenario 4: Marketing Agency Batch Processing**
+- Agency managing 10 clients' holiday campaigns
+- Need 100+ images per month
+- Budget: API access, pay per use
+- Timeline: Ongoing monthly
+
+---
+
 **Last Updated**: 2025-11-16
 **Next Review**: After Phase 1 completion
+**Focus**: B2B product photography without people
